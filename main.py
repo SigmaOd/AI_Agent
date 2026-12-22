@@ -1,8 +1,8 @@
-import os
 import argparse
+import os
+
 from dotenv import load_dotenv
 from openai import OpenAI
-
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     parser.add_argument("user_prompt", type=str, help="User prompt. just type out your prompt as if you were chatting to a bot. don't forget the quotation marks.")
     parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
-    
+
 # Now we can access 'args.user_prompt'
 
     load_dotenv()
@@ -31,7 +31,7 @@ def main():
         api_key=api_key,
         )
     user_prompt = args.user_prompt
-    
+
     messages=[
                 {"role":"user","content": args.user_prompt},
             ]
@@ -40,18 +40,18 @@ def main():
     response = generate_content(client, messages)
     prompt_tokens = response.usage.prompt_tokens
     response_tokens = response.usage.completion_tokens
-    # model_used = 
+    # model_used =
 
 
 
     if response.usage is None:
-        raise RuntimeError("No Usage Metadata, failed API Request likely.")    
+        raise RuntimeError("No Usage Metadata, failed API Request likely.")
     elif args.verbose == True:
         print(f"User prompt: {user_prompt}")
         print(f"Prompt tokens: {prompt_tokens}\nResponse tokens: {response_tokens}")
         print(f"\nPrompt token details: {response.usage.prompt_tokens_details}\nResponse tokens: {response.usage.completion_tokens_details}\n")
-    
-        
+
+
     print(response.choices[0].message.content)
 
 def generate_content(client, messages):
@@ -65,4 +65,3 @@ def generate_content(client, messages):
 
 if __name__ == "__main__":
     main()
-
