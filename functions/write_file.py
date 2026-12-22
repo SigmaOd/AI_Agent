@@ -1,23 +1,22 @@
 import os
-import json
 
 
 schema_write_file = {
     "type": "function",
     "function": {
         "name": "write_file",
-        "description": "create and write or overwrite a file at a specified path relative to the working directory with a specified content to be written into the file.",
+        "description": "Writes text content to a specified file within the working directory (overwriting if the file exists)",
         "parameters": {
             "type": "object",
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "relative path to the file to be read",
+                    "description": "Path to the file to write, relative to the working directory",
                 },
                 "content": {
                     "type": "string",
-                    "description": "content that is to be written into the file at the path specified by 'file_path'",
-                }
+                    "description": "Text content to write to the file",
+                },
             },
             "required": ["file_path", "content"],
         },
