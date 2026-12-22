@@ -1,5 +1,4 @@
 import os
-import json
 import subprocess
 
 
@@ -8,28 +7,24 @@ schema_run_python_file = {
     "type": "function",
     "function": {
         "name": "run_python_file",
-        "description": "Runs a python (as identified by the '.py' suffix ) file in a specified directory relative to the working directory and returns the output from the STDOUT and STDERR streams, if the file outputted anything in these streams",
+        "description": "Executes a specified Python file within the working directory and returns its output",
         "parameters": {
             "type": "object",
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "relative path to the file to be read",
+                    "description": "Path to the Python file to run, relative to the working directory",
                 },
                 "args": {
                     "type": "array",
-                    "description": "list of the additional or arguments to run the file with.",
-                    "items": {
-                        "type": "string",
-                        "description": "each item is one argument"
-                    },
+                    "items": {"type": "string"},
+                    "description": "Optional list of arguments to pass to the Python script",
                 },
             },
             "required": ["file_path"],
         },
     },
 }
-
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
 ) -> str:
