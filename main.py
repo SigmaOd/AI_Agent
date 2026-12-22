@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-
+from prompts import system_prompt
 
 def main():
     # print("Hello from your ai-agent! Now setting up everything you need to unplug your brain!")
@@ -33,7 +33,8 @@ def main():
     user_prompt = args.user_prompt
 
     messages=[
-                {"role":"user","content": args.user_prompt},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": args.user_prompt},
             ]
     # print("Almost done. Just need to waste one of your precious and limited requests uselessly: Determining the requests content "
     # "and certainly not having hardcoded it at all to:\nWhy is Boot.dev such a great place to learn backend development? Use one paragraph maximum.")
