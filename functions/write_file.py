@@ -1,4 +1,28 @@
 import os
+import json
+
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "create and write or overwrite a file at a specified path relative to the working directory with a specified content to be written into the file.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "relative path to the file to be read",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "content that is to be written into the file at the path specified by 'file_path'",
+                }
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
 
